@@ -160,6 +160,14 @@
   [data]
   (hamf/mode (or (dtype-base/as-reader data) data)))
 
+(defn- midpoint
+  "Returns the value of the midpoint between two numbers."
+  ^double [^double a ^double b]
+  (let [sum (+ a b)]
+    (if (Double/isInfinite sum)
+      (+ (* 0.5 a) (* 0.5 b))
+      (* 0.5 sum))))
+
 
 (defn descriptive-statistics
   "Calculate a set of descriptive statistics on a single reader.
@@ -212,7 +220,11 @@
                          (if median?
                            {:min (rdr 0)
                             :max (rdr -1)
-                            :median (rdr (quot n-elems 2))
+                            :median (let [mid (quot n-elems 2)
+                                          hi (rdr mid)]
+                                      (if (odd? n-elems)
+                                        hi
+                                        (midpoint (rdr (dec mid)) hi)))
                             :n-elems n-elems}
                            {:min (rdr 0)
                             :max (rdr -1)

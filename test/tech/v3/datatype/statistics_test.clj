@@ -57,3 +57,13 @@
                    (:mode))))
   (is (nil? (-> (stats/descriptive-statistics nil [:mode])
                 (:mode)))))
+
+(deftest median-test
+  (testing "The function returns the median value of an array"
+    (is (= 2.5 (stats/median (range 1 5))))
+    (is (= 2.5 (stats/median [4 3 2 1])))
+    (is (= 5.0 (stats/median (range 1 10)))))
+  (is (= Double/MAX_VALUE
+         (stats/median [Double/MAX_VALUE Double/MAX_VALUE])))
+  (is (= Double/MIN_VALUE
+         (stats/median [Double/MIN_VALUE Double/MIN_VALUE]))))
